@@ -3,36 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pooja's Portfolio</title>
+    <title>Sandhya's Portfolio</title>
     <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
 
-    <header>
-        <h3></h3>
-    </header>
+<header>
+    <nav>
+        <div class="nav-link active" data-section="home">Home</div> 
+        <div class="nav-link" data-section="about">About</div> 
+        <div class="nav-link" data-section="skills">Skill</div>
+        <div class="nav-link" data-section="contact">Contact</div> 
+    </nav>
+</header>
 
+<!-- HOME CONTENT -->
+<div class="home section">
     <div class="hero">
-        <h2>Hello, Glad to see you, I'm Pooja Bhandari.</h2>
-        <img src="resized_image.jpeg" alt="Pooja Bhandari">
+        <h2>Hello, Glad to see you, I'm Sandhya Khatri.</h2>
+        <img src="sandhya_Khatri.png" alt="sandhya_Khatri">
     </div>
-
-    <section>
-        <h2>About Me</h2>
-        <p>
-            I am a 21-year-old IT enthusiast, passionate about Computer Science, Python, Web Development,
-            and Game Technologies. Alongside my studies, I also work as an Intern (Call Centre Representative –
-            Customer Service Representative) at Biratnagar International College, where I developed strong
-            communication, problem-solving, and client-handling skills.
-        </p>
-    </section>
 
     <section>
         <h2>Qualifications</h2>
         <table>
             <tr>
                 <th>Degree</th>
-                    <th>Institution</th>
+                <th>Institution</th>
                 <th>Board</th>
                 <th>Marks</th>
             </tr>
@@ -40,119 +37,169 @@
                 <td>BSc in Computer Science</td>
                 <td>WLV University</td>
                 <td>-</td>
-                <td>A+</td>
+                <td>-</td>
             </tr>
             <tr>
                 <td>High School</td>
-                <td>Arniko Secondary School</td>
+                <td>Kantipur Secondary School</td>
                 <td>NEB</td>
                 <td>A</td>
             </tr>
             <tr>
                 <td>Secondary Education</td>
-                <td>Nawayug Academy</td>
+                <td>Shree Tarapunja English School</td>
                 <td>PABSON</td>
-                <td>A+</td>
+                <td>A</td>
             </tr>
         </table>
     </section>
 
-    <!-- SKILLS SECTION -->
-    <section id="skills">
-        <h2>My Skills</h2>
-
-        <div class="skill">
-            <p>Python</p>
-            <div class="skill-bar"><span data-progress="70"></span></div>
-        </div>
-
-        <div class="skill">
-            <p>Web Development (HTML, CSS, JS)</p>
-            <div class="skill-bar"><span data-progress="75"></span></div>
-        </div>
-
-        <div class="skill">
-            <p>Game Technologies</p>
-            <div class="skill-bar"><span data-progress="80"></span></div>
-        </div>
-    </section>
-
-    <!-- MEDIA SECTION -->
+    <!-- MEDIA -->
     <section id="media">
         <h2>Media</h2>
 
         <video width="300" controls>
-            <source src="Doremon-with-Friends-Full-Screen.mp4" type="video/mp4">
+            <source src="Nepal.mp4" type="video/mp4">
         </video>
 
         <audio controls>
             <source src="doremon.mp3" type="audio/mpeg">
         </audio>
-<section>
-    <canvas id="myCanvas" width="300" height="150"></canvas>
+    </section>
 
-    <script>
-        let c = document.getElementById("myCanvas"),
-            x = c.getContext("2d");
+    <section>
+        <canvas id="myCanvas" width="300" height="150"></canvas>
 
-        // Draw rectangle first
-        x.fillStyle = "lightblue";
-        x.fillRect(20, 20, 260, 110);
+        <script>
+            let c = document.getElementById("myCanvas"),
+                x = c.getContext("2d");
 
-        // Draw border
-        x.strokeRect(20, 20, 260, 110);
+            x.fillStyle = "lightgrey";
+            x.fillRect(20, 20, 260, 110);
 
-        // Draw text on TOP
-        x.font = "20px Arial";
-        x.textAlign = "center";
-        x.textBaseline = "middle";
-        x.fillStyle = "black"; // IMPORTANT
-        x.fillText("hello pooja", 150, 75);
-    </script>
-</section>
+            x.strokeRect(20, 20, 260, 110);
 
+            x.font = "20px Arial";
+            x.textAlign = "center";
+            x.textBaseline = "middle";
+            x.fillStyle = "black"; 
+            x.fillText("Hello World", 150, 75);
+        </script>
+    </section>
 
     <!-- IMAGE SLIDER -->
     <section id="slider">
         <h2>Image Slider</h2>
 
         <div class="slider-container">
-            <img class="slide active" src="Nepal.jpg">
-            <img class="slide" src="Pashupatinath Temple.jpg">
-            <img class="slide" src="Pathivaramata.jpg">
+            <img class="slide active" src="Sunset.jpg">
+            <img class="slide" src="Starry_sky.jpg">
+            <img class="slide" src="Mt.jpg">
         </div>
 
         <button id="prev">❮</button>
         <button id="next">❯</button>
     </section>
+</div>
 
-    <!-- CONTACT FORM -->
-    <section>
-        <h2>Connect with Me</h2>
-        <p>If you're interested in working with me, feel free to reach out!</p>
-        
-        <form id="contactForm">
-            <label>Name:</label>
-            <input type="text" id="name">
+<!-- ABOUT SECTION -->
+<section class="about section" style="display:none;">
+    <h2>About Me</h2>
+    <p>My name is Sandhya Khatri. I’m an IT enthusiast with a passion for Computer Science, 
+        Python, Web Development, and Game Technologies.
+        While studying at Biratnagar International College, I’m always learning new skills 
+        and exploring technology. I’m a dedicated and curious learner who enjoys challenges 
+        and personal growth.
+    </p>
+</section>
 
-            <label>Email:</label>
-            <input type="email" id="email">
+<!-- SKILLS SECTION -->
+<section class="skills section" style="display:none;">
+    <h2>My Skills</h2>
 
-            <label>Message:</label>
-            <textarea id="message" rows="2"></textarea>
+    <div class="skill">
+        <p>Python</p>
+        <div class="skill-bar"><span data-progress="70"></span></div>
+    </div>
 
-            <button type="submit">Send</button>
-        </form>
-    </section>
+    <div class="skill">
+        <p>Web Development (HTML, CSS, JS)</p>
+        <div class="skill-bar"><span data-progress="75"></span></div>
+    </div>
 
-    <!-- DARK MODE BUTTON -->
-    <button id="themeToggle">Toggle Theme</button>
+    <div class="skill">
+        <p>Game Technologies</p>
+        <div class="skill-bar"><span data-progress="80"></span></div>
+    </div>
+</section>
 
-    <!-- BACK TO TOP -->
-    <button id="backToTop">↑</button>
+<!-- CONTACT SECTION -->
+<section class="contact section" style="display:none;">
+    <h2>Connect with Me</h2>
+    <p>If you're interested in working with me, feel free to reach out!</p>
+    
+    <form id="contactForm">
+        <label>Name:</label>
+        <input type="text" id="name">
 
-    <footer>&copy; 2025 Pooja Bhandari</footer>
+        <label>Email:</label>
+        <input type="email" id="email">
 
-<script src="portfolio.js"></script>
+        <label>Message:</label>
+        <textarea id="message" rows="2"></textarea>
+
+        <button type="submit">Send</button>
+    </form>
+</section>
+
+<!-- DARK MODE BUTTON -->
+<button onclick="toggleTheme()">🌙</button>
+
+<footer>
+    <span>2025 @Sandhya.Khatri</span>
+</footer>
+
+<script>
+/* SECTION SWITCHING */
+const links = document.querySelectorAll(".nav-link");
+const sections = document.querySelectorAll(".section");
+
+links.forEach(link => {
+    link.addEventListener("click", () => {
+        links.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+
+        const target = link.dataset.section;
+
+        sections.forEach(sec => {
+            sec.style.display = "none";
+        });
+
+        document.querySelector("." + target).style.display = "block";
+    });
+});
+
+/* IMAGE SLIDER */
+const slides = document.querySelectorAll(".slide");
+let i = 0;
+
+document.getElementById("next").onclick = () => {
+    slides[i].classList.remove("active");
+    i = (i + 1) % slides.length;
+    slides[i].classList.add("active");
+};
+
+document.getElementById("prev").onclick = () => {
+    slides[i].classList.remove("active");
+    i = (i - 1 + slides.length) % slides.length;
+    slides[i].classList.add("active");
+};
+
+/* DARK THEME FUNCTION */
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+</script>
+
 </body>
 </html>

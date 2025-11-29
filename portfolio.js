@@ -1,4 +1,6 @@
-// ⭐ CONTACT FORM VALIDATION
+// =========================
+// CONTACT FORM VALIDATION
+// =========================
 document.getElementById("contactForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
@@ -19,58 +21,77 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
     }
 });
 
-// ⭐ SKILL BAR ANIMATION
-const skillBars = document.querySelectorAll(".skill-bar span");
+
+// =========================
+// SKILL BAR ANIMATION
+// =========================
+
+let animated = false;
 
 function animateSkills() {
-    skillBars.forEach(bar => {
-        let value = bar.getAttribute("data-progress");
-        bar.style.width = value + "%";
-    });
+    const skillBars = document.querySelectorAll(".skill-bar span");
+
+    let skillSection = document.querySelector(".skills");
+    if (!skillSection) return;
+
+    let position = skillSection.getBoundingClientRect().top;
+
+    if (position < window.innerHeight && !animated) {
+        skillBars.forEach(bar => {
+            bar.style.width = bar.dataset.progress + "%";
+        });
+        animated = true;
+    }
 }
+
 window.addEventListener("scroll", animateSkills);
 
-// ⭐ PROJECT CARD CLICK
-document.querySelectorAll(".project-card").forEach(card => {
-    card.addEventListener("click", () => {
-        window.location.href = card.dataset.link;
-    });
-});
+// IMAGE SLIDER
 
-// ⭐ CANVAS DRAWING
-const canvas = document.getElementById("myCanvas");
-const ctx = canvas.getContext("2d");
-
-
-
-// ⭐ IMAGE SLIDER
 let index = 0;
 const slides = document.querySelectorAll(".slide");
 
-document.getElementById("next").onclick = () => {
-    slides[index].classList.remove("active");
-    index = (index + 1) % slides.length;
+function showSlide(n) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    index = (n + slides.length) % slides.length;
     slides[index].classList.add("active");
-};
+}
 
-document.getElementById("prev").onclick = () => {
-    slides[index].classList.remove("active");
-    index = (index - 1 + slides.length) % slides.length;
-    slides[index].classList.add("active");
-};
+document.getElementById("next").addEventListener("click", () => showSlide(index + 1));
+document.getElementById("prev").addEventListener("click", () => showSlide(index - 1));
 
-// ⭐ DARK / LIGHT MODE
-document.getElementById("themeToggle").onclick = () => {
-    document.body.classList.toggle("dark-mode");
-};
+// Show first image initially
+showSlide(index);
 
-// ⭐ BACK TO TOP
-const topBtn = document.getElementById("backToTop");
 
-window.addEventListener("scroll", () => {
-    topBtn.style.display = window.scrollY > 200 ? "block" : "none";
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+
+
+
+
+// SECTION SWITCHING
+
+const navLinks = document.querySelectorAll(".nav-link");
+const sections = document.querySelectorAll(".section");
+
+// Hide all except home
+sections.forEach(sec => sec.style.display = "none");
+document.querySelector(".home").style.display = "block";
+
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+
+        // Remove active
+        navLinks.forEach(a => a.classList.remove("active"));
+        link.classList.add("active");
+
+        // Hide all sections
+        sections.forEach(sec => sec.style.display = "none");
+
+        // Show selected section
+        let target = link.dataset.section;
+        document.querySelector("." + target).style.display = "block";
+    });
 });
-
-topBtn.onclick = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-};
