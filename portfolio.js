@@ -1,6 +1,4 @@
-// =========================
 // CONTACT FORM VALIDATION
-// =========================
 document.getElementById("contactForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
@@ -21,10 +19,7 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
     }
 });
 
-
-// =========================
 // SKILL BAR ANIMATION
-// =========================
 
 let animated = false;
 
@@ -67,8 +62,6 @@ showSlide(index);
 function toggleTheme() {
     document.body.classList.toggle("dark");
 }
-
-
 
 
 // SECTION SWITCHING
